@@ -64,16 +64,14 @@ def og():
         d.line([(x, 0), (x, H * S)], fill=grid, width=S)
     for y in range(0, H * S, 28 * S):
         d.line([(0, y), (W * S, y)], fill=grid, width=S)
-    # ზამბარა (იგივე, რაც assets/images/spiral.svg)
+    # ზამბარა (იგივე, რაც assets/images/spiral.svg) — ერთი სოლიდური ფერი
     k = 2 * S  # ზამბარა ორმაგ ზომაში, როგორც საიტზე (80×56)
     for y0 in range(0, H, 56):
         Y = lambda v: (y0 + v * 2) * S
         X = lambda v: v * k
-        d.ellipse([X(28 - 4.2), Y(15 - 3.8), X(28 + 4.2), Y(15 + 3.8)], fill=(150, 150, 146))
+        d.ellipse([X(30 - 6.5), Y(15.5 - 5.5), X(30 + 6.5), Y(15.5 + 5.5)], fill=hex2rgb("#2E3436"))  # ნახვრეტი
         pts = bez((29, 14.5), (26, 6.5), (14, 3.5), (4, 7.5)) + bez((4, 7.5), (0, 9), (-1, 12), (0, 14))
-        d.line([(X(a), Y(b)) for a, b in pts], fill=hex2rgb("#6B4226"), width=round(3.4 * k), joint="curve")
-        pts = bez((27.5, 12.5), (24, 6.8), (14, 5), (5.5, 8))
-        d.line([(X(a), Y(b)) for a, b in pts], fill=hex2rgb("#B07A4E"), width=round(1.2 * k))
+        d.line([(X(a), Y(b)) for a, b in pts], fill=hex2rgb("#6B4226"), width=round(8 * k), joint="curve")
     # ლოგო
     L = 200
     mark = png(L * S)
