@@ -80,7 +80,7 @@ navigation:
 show_schools: false
 
 # Cloudflare Web Analytics — beacon token (ცარიელი = გამორთულია)
-cloudflare_analytics:
+cloudflare_analytics: 9be23d0cf51349bd80b85fa045e87cee
 
 # Google Analytics (ცარიელი = გამორთულია)
 analytics:
