@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-„დინჯი ნაბიჯი" ("steady step"; din.ge echoes Georgian დინჯი) — step-by-step lessons by a Georgian computer-science teacher, live at **https://step.din.ge** (repo `avtotrainer/step`). The content moved here on 2026-12-23 from `avtotrainer/portfolio`, which now serves only the author's one-page portfolio at **https://pf.din.ge** (`site.author_url`) and redirects the old article URLs here. Jekyll 4 site built and deployed by GitHub Actions to GitHub Pages; DNS on Cloudflare (step.din.ge must stay **DNS-only / grey cloud**, or GitHub's HTTPS certificate renewal breaks; steps, stem and stema.din.ge are proxied and redirected to step.din.ge). All site content is in **Georgian**; the `README.md` is the upstream "Gradfolio" theme readme and is not relevant.
+„დინჯი ნაბიჯი" ("steady step"; din.ge echoes Georgian დინჯი) — step-by-step lessons by a Georgian computer-science teacher, live at **https://step.din.ge** (repo `avtotrainer/step`). The content moved here on 2026-12-23 from `avtotrainer/portfolio`, which now serves only the author's one-page portfolio at **https://din.ge** (`site.author_url`; the old pf.din.ge redirects there) and redirects the old article URLs here. Jekyll 4 site built and deployed by GitHub Actions to GitHub Pages; DNS on Cloudflare (step.din.ge must stay **DNS-only / grey cloud**, or GitHub's HTTPS certificate renewal breaks; steps, stem and stema.din.ge are proxied and redirected to step.din.ge). All site content is in **Georgian**; the `README.md` is the upstream "Gradfolio" theme readme and is not relevant.
 
 ## Build, preview, deploy
 
