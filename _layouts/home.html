@@ -4,7 +4,7 @@ layout: default
 {%- assign guides = site.articles | concat: site.python | concat: site.linux | concat: site.envi | where_exp: "d", "d.index != false" | size -%}
 {%- assign schools = "" | split: "" -%}
 {%- if site.show_schools -%}{%- assign schools = site.projects | where: "kind", "school" -%}{%- endif -%}
-<section class="hero grid-paper">
+<section class="hero">
   <div class="wrap hero__in">
     <div class="hero__text">
       <span class="kicker">{{ site.title }} · {{ site.tagline }}</span>

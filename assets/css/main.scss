@@ -77,18 +77,14 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .btn--primary:hover { background: var(--accent-hover); color: var(--paper); }
 .btn--ghost { border: 1.5px solid var(--ink); color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--bg); }
-.grid-paper {
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-/* უჯრიანი ფურცლის ყავისფერი ზამბარა მარცხნივ */
-.grid-paper { position: relative; }
-.grid-paper::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40px; background: url("/assets/images/spiral.svg") 0 0 / 40px 28px repeat-y; pointer-events: none; }
-@media (max-width: 1320px) { .grid-paper > .wrap { padding-left: 64px; } }
-@media (max-width: 640px) { .grid-paper::before { width: 30px; background-size: 30px 21px; } .grid-paper > .wrap { padding-left: 44px; } }
+/* მთელი საიტი — უჯრიანი ფურცელი, მარცხნივ ყავისფერი ზამბარით (assets/images/spiral.svg) */
+body { position: relative; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; }
+body::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 80px; background: url("/assets/images/spiral.svg") 0 0 / 80px 56px repeat-y; pointer-events: none; z-index: 20; }
+@media (max-width: 1340px) { .wrap { padding-left: 100px; } }
+@media (max-width: 640px) { body::before { width: 52px; background-size: 52px 36.4px; } .wrap { padding-left: 64px; } }
 
 /* სათაური და მენიუ */
-.site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: relative; z-index: 5; }
+.site-header { border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
 .site-header__in { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; padding-block: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none !important; }
 .brand:hover { color: var(--ink); }
