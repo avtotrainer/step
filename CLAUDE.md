@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Personal teaching portfolio of a Georgian computer-science teacher, live at **https://pf.din.ge** (repo `avtotrainer/portfolio`). Jekyll 4 site built and deployed by GitHub Actions to GitHub Pages; DNS on Cloudflare (pf.din.ge must stay **DNS-only / grey cloud**, or GitHub's HTTPS certificate renewal breaks). All site content is in **Georgian**; the `README.md` is the upstream "Gradfolio" theme readme and is not relevant.
+„დინჯი ნაბიჯი" ("steady step"; din.ge echoes Georgian დინჯი) — step-by-step lessons by a Georgian computer-science teacher, live at **https://step.din.ge** (repo `avtotrainer/step`). The content moved here on 2026-12-23 from `avtotrainer/portfolio`, which now serves only the author's one-page portfolio at **https://pf.din.ge** (`site.author_url`) and redirects the old article URLs here. Jekyll 4 site built and deployed by GitHub Actions to GitHub Pages; DNS on Cloudflare (step.din.ge must stay **DNS-only / grey cloud**, or GitHub's HTTPS certificate renewal breaks; steps.din.ge is proxied and redirected to step.din.ge). All site content is in **Georgian**; the `README.md` is the upstream "Gradfolio" theme readme and is not relevant.
 
 ## Build, preview, deploy
 
@@ -13,8 +13,8 @@ There is no local Ruby on the maintainer's Windows machine — the CI build is t
 - `.github/workflows/jekyll.yml` builds on **every branch** (`JEKYLL_ENV=production`) but deploys **only from `master`**. Pushing to master publishes live.
 - Workflow used so far: work on a branch → push → wait for CI → download the artifact and serve it locally → check in a browser → `git merge --no-ff` into master → push → watch the deploy → verify the live site with curl.
   ```bash
-  gh run watch <id> -R avtotrainer/portfolio --exit-status
-  gh run download <id> -R avtotrainer/portfolio -n github-pages -D build-<id>
+  gh run watch <id> -R avtotrainer/step --exit-status
+  gh run download <id> -R avtotrainer/step -n github-pages -D build-<id>
   tar -xf build-<id>/artifact.tar -C build-<id>/site
   python -m http.server 4000 --bind 127.0.0.1   # from build-<id>/site
   ```
@@ -28,7 +28,7 @@ There is no local Ruby on the maintainer's Windows machine — the CI build is t
 - `index: false` in front matter hides a duplicate doc from guide listings (e.g. `_linux/szh.md`, `_envi/szh.md` mirror `_articles/szh.md`).
 - **Article passport** — front matter `level` (`დამწყები` / `საშუალო` / `გამოცდილი`), `needs`, `goal` render the info card (`_includes/passport.html`) and level chips on cards and the paths page.
 - **Learning paths** — `_data/paths.yml` is the single source of ordered "paths" (id, title, glyph, level, desc, steps[url,title]). `_includes/path-box.html` finds the current page's URL in it and renders the top progress box and the bottom "next step" card. It also sets a `found` variable that leaks into page scope (Liquid include assigns are global); `post.html` uses it to hide the normal blog prev/next pager. `/paths/` is `_pages/paths.md`. A new article belongs in a path by adding its URL here; the step count shown on the home page (`_layouts/home.html`, "მთლიანი გზა — N ნაბიჯი") is hard-coded and must be updated by hand.
-- **Home page** — `_layouts/home.html` + `_data/home.yml` (topic cards "ხუთი მიმართულება" and the 4-step mini path).
+- **Home page** — `_layouts/home.html` + `_data/home.yml` (topic cards "ხუთი მიმართულება" and the 4-step mini path). The hero "stairs" terminal lists the steps of the first path in `_data/paths.yml`.
 - **Schools** are hidden, not deleted: `show_schools: false`, `projects` collection `output: false`, `_pages/projects.md` `published: false`. Re-enabling needs all three plus the nav item.
 
 ## Rendering pipeline details

@@ -42,7 +42,7 @@ permalink: /about/
 <section class="about-block">
   <div class="section__head">
     <h2 class="about-block__title">გააკეთეთ თავად</h2>
-    <a class="more" href="https://github.com/avtotrainer/portfolio">საიტის კოდი GitHub-ზე →</a>
+    <a class="more" href="https://github.com/avtotrainer/step">საიტის კოდი GitHub-ზე →</a>
   </div>
   {% include card-grid.html docs=howto %}
 </section>

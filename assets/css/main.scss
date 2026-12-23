@@ -452,3 +452,27 @@ h1, h2, h3, h4, .mt { letter-spacing: .02em; }
 .comments { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .comments h2 { font-size: clamp(24px, 5vw, 30px); margin-bottom: 8px; }
 .comments__note { font-size: 15px; margin: 0 0 24px; }
+
+// მთავარი: „კიბე“ — სწავლის პირველი გზა ტერმინალის ფანჯარაში
+.hero__steps { flex: 1 1 380px; min-width: 0; max-width: 500px; margin: 0 auto; }
+.term--steps { position: static; padding: 22px 24px; font-size: 14px; border-radius: 22px; box-shadow: 0 24px 48px -24px rgba(27,36,40,.55); }
+.stairs { list-style: none; margin: 14px 0 12px; padding: 0; display: grid; gap: 4px; }
+.stairs li { margin-left: calc(var(--i) * 12px); }
+.stairs a { display: flex; gap: 10px; align-items: baseline; padding: 3px 10px; border-radius: 8px; color: #A9B5B2; text-decoration: none; font-family: var(--sans); }
+.stairs a:hover { background: rgba(127,209,195,.12); color: #E8EEEC; }
+.stairs b { font-family: var(--mono); font-weight: 600; color: #6B7875; }
+.stairs .is-done a { color: #E8EEEC; }
+.stairs .is-done b { color: #6CC08B; }
+.stairs .is-done b::after { content: " ✓"; }
+.stairs .is-now a { background: rgba(229,185,76,.14); color: #F3D98C; }
+.stairs .is-now b { color: #E5B94C; }
+.stairs .is-now b::after { content: " ▸"; }
+@media (min-width: 700px) and (max-width: 1100px) {
+  .hero__steps { flex: 0 0 44%; }
+  .term--steps { font-size: 13px; padding: 18px; }
+  .stairs li { margin-left: calc(var(--i) * 6px); }
+}
+@media (max-width: 640px) {
+  .term--steps { font-size: 13px; padding: 16px; }
+  .stairs li { margin-left: calc(var(--i) * 5px); }
+}

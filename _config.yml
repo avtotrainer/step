@@ -1,13 +1,15 @@
 ### საიტის ძირითადი მონაცემები
 
-title: ავთანდილ ფანგანი
-tagline: კომპიუტერული მეცნიერებების მასწავლებელი, ტრენერი
-description: ვასწავლი, როგორ ააწყოთ საიტი, გამართოთ გარემო და გაიგოთ ქსელი — Markdown, Jekyll, GitHub და Linux.
+title: დინჯი ნაბიჯი
+tagline: ავთანდილ ფანგანის გაკვეთილები
+description: ნაბიჯ-ნაბიჯ — როგორ ააწყოთ საიტი, გამართოთ გარემო და გაიგოთ ქსელი. Markdown, Jekyll, GitHub, Linux და პითონი დამწყებებისა და სკოლის მოსწავლეებისთვის.
 author: ავთანდილ ფანგანი
 lang: ka
 locale: ka_GE
 
-url: "https://pf.din.ge"
+url: "https://step.din.ge"
+# ავტორის პორტფოლიო
+author_url: "https://pf.din.ge"
 baseurl: ""
 
 # საკონტაქტო ელფოსტა — შეავსეთ და ბოლოში გამოჩნდება
@@ -78,17 +80,17 @@ navigation:
 show_schools: false
 
 # Cloudflare Web Analytics — beacon token (ცარიელი = გამორთულია)
-cloudflare_analytics: d8339adc658241e0970ba8711891db40
+cloudflare_analytics:
 
 # Google Analytics (ცარიელი = გამორთულია)
 analytics:
 
 # კომენტარები (Giscus → GitHub Discussions). category_id ცარიელი = გამორთულია
 giscus:
-  repo: avtotrainer/portfolio
-  repo_id: R_kgDOLbDXDA
+  repo: avtotrainer/step
+  repo_id: R_kgDOWePJ7g
   category: Announcements
-  category_id: DIC_kwDOLbDXDM4DODo5
+  category_id: DIC_kwDOWePJ7s4DOJoM
 
 # Markdown
 highlighter: rouge

@@ -1,5 +1,5 @@
 ---
 layout: home
-title: ავთანდილ ფანგანი
+title: დინჯი ნაბიჯი
 permalink: /
 ---

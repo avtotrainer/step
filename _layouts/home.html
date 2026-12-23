@@ -7,14 +7,15 @@ layout: default
 <section class="hero grid-paper">
   <div class="wrap hero__in">
     <div class="hero__text">
-      <span class="kicker">{{ site.tagline }}</span>
-      <h1>ვასწავლი, როგორ ააწყოთ საიტი, გამართოთ გარემო და გაიგოთ ქსელი</h1>
-      <p class="lead">მარტივი, უფასო ხელსაწყოებით — Markdown, Jekyll, GitHub და Linux. აქ ვინახავ ყველაფერს, რასაც მასწავლებლად და ტრენერად მუშაობისას ვწერ.</p>
+      <span class="kicker">{{ site.title }} · {{ site.tagline }}</span>
+      <h1>ნაბიჯ-ნაბიჯ: ააწყვე საიტი, გამართე გარემო, გაიგე ქსელი</h1>
+      <p class="lead">დინჯად, აჩქარების გარეშე და უფასო ხელსაწყოებით — Markdown, Jekyll, GitHub, Linux და პითონი. გაკვეთილები დამწყებებისა და სკოლის ჭკვიანი მოსწავლეებისთვის.</p>
       <div class="actions">
         <a class="btn btn--primary" href="{{ '/paths/' | relative_url }}">სწავლის დაწყება {% include icon.html name="arrow" %}</a>
-        <a class="btn btn--ghost" href="#contact">დამიკავშირდით</a>
+        <a class="btn btn--ghost" href="{{ site.author_url }}">ავტორის შესახებ</a>
       </div>
       <dl class="facts">
+        <div><dt>სწავლის გზა</dt><dd>{{ site.data.paths.size }}</dd></div>
         <div><dt>ბლოგ-ჩანაწერი</dt><dd>{{ site.posts.size }}</dd></div>
         <div><dt>სახელმძღვანელო</dt><dd>{{ guides }}</dd></div>
         {%- if schools.size > 0 %}
@@ -22,16 +23,17 @@ layout: default
         {%- endif %}
       </dl>
     </div>
-    <figure class="hero__photo">
-      <picture>
-        <source srcset="{{ '/assets/images/profile.webp' | relative_url }}" type="image/webp">
-        <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="ავთანდილ ფანგანი საკლასო ოთახში, ლეპტოპთან" width="960" height="967">
-      </picture>
-      <div class="term" aria-hidden="true">
-        <div class="term__dots"><i></i><i></i><i></i></div>
-        <div><span>~/pf.din.ge</span> $ git push</div>
-        <div class="term__dim">→ GitHub Pages · HTTPS ✓</div>
-        <div class="term__dim">→ ხარჯი: 30 ₾ / წელი</div>
+    {%- assign hp = site.data.paths | first %}
+    <figure class="hero__steps" aria-label="სწავლის გზა „{{ hp.title }}“ — {{ hp.steps.size }} ნაბიჯი">
+      <div class="term term--steps">
+        <div class="term__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div aria-hidden="true"><span>~/step.din.ge</span> $ გზა „{{ hp.title }}“</div>
+        <ol class="stairs">
+          {%- for st in hp.steps %}
+          <li style="--i:{{ forloop.index0 }}"{% if forloop.index < 4 %} class="is-done"{% elsif forloop.index == 4 %} class="is-now"{% endif %}><a href="{{ st.url | relative_url }}"><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b>{{ st.title }}</a></li>
+          {%- endfor %}
+        </ol>
+        <div class="term__dim" aria-hidden="true">→ ერთი ნაბიჯი დღეში — და საიტი შენია</div>
       </div>
     </figure>
   </div>
@@ -103,11 +105,11 @@ layout: default
     <div>
       <span class="kicker kicker--light">ეს საიტიც გაკვეთილია</span>
       <h2>შეუზღუდავი საიტები — წელიწადში 30 ლარად</h2>
-      <p>კონტენტი Markdown ფაილებშია, Jekyll აგენერირებს HTML-ს, GitHub Pages ჰოსტავს უფასოდ და HTTPS-ით, din.ge-ს ქვედომენების რაოდენობა კი შეუზღუდავია. ერთადერთი ხარჯი .ge დომენია.</p>
+      <p>კონტენტი Markdown ფაილებშია, Jekyll აგენერირებს HTML-ს, საიტი GitHub Pages-ზე იჰოსტება უფასოდ და HTTPS-ით, din.ge-ს ქვედომენების რაოდენობა კი შეუზღუდავია. ერთადერთი ხარჯი .ge დომენია.</p>
       <a href="{{ '/about/' | relative_url }}">როგორ ავაწყე ეს საიტი →</a>
     </div>
-    <div class="pipeline" aria-label="Markdown, შემდეგ Jekyll, შემდეგ GitHub Pages, შემდეგ pf.din.ge">
-      <span>.md</span><b aria-hidden="true">→</b><span>Jekyll</span><b aria-hidden="true">→</b><span>GitHub Pages</span><b aria-hidden="true">→</b><span class="pipeline__end">pf.din.ge</span>
+    <div class="pipeline" aria-label="Markdown, შემდეგ Jekyll, შემდეგ GitHub Pages, შემდეგ step.din.ge">
+      <span>.md</span><b aria-hidden="true">→</b><span>Jekyll</span><b aria-hidden="true">→</b><span>GitHub Pages</span><b aria-hidden="true">→</b><span class="pipeline__end">step.din.ge</span>
     </div>
   </div>
 </section>

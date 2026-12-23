@@ -1,7 +1,7 @@
 {%- comment -%}
   ანალიტიკა. Cloudflare Web Analytics — cookie-ების გარეშე, პერსონალური მონაცემების შეგროვების გარეშე.
   ჩასართავად _config.yml-ში: cloudflare_analytics: "<beacon token>"
-  (Cloudflare → Analytics & Logs → Web Analytics → pf.din.ge → JS snippet-ის "token")
+  (Cloudflare → Observability → Web Analytics → step.din.ge → JS snippet-ის "token")
 {%- endcomment -%}
 {%- if site.cloudflare_analytics and jekyll.environment == "production" -%}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics }}"}'></script>

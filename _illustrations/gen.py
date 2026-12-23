@@ -1,5 +1,5 @@
 """
-pf.din.ge — პოსტებისა და სახელმძღვანელოების ილუსტრაციები.
+step.din.ge — პოსტებისა და სახელმძღვანელოების ილუსტრაციები.
 
   python _illustrations/gen.py            # ყველა სურათი
   python _illustrations/gen.py nmap ssh   # მხოლოდ ესენი (სახელის ნაწილითაც)
